@@ -68,3 +68,6 @@ logs/
 
 # Windows
 Thumbs.db
+
+# Ops
+copy_docs.sh
