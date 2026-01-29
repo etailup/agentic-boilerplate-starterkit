@@ -51,6 +51,40 @@ To see your changes, run `npm run dev` and open [localhost:3000](http://localhos
 
 ---
 
+## Set Up DaisyUI Docs for AI
+
+To help your AI generate accurate DaisyUI code, give it access to the DaisyUI documentation.
+
+### Cursor
+
+**Option 1: Per-prompt (simple)**
+
+Add `@web https://daisyui.com/llms.txt` to any prompt. This fetches the docs each time.
+
+**Option 2: Permanent setup (recommended)**
+
+Save the docs locally so Cursor always has access:
+
+```bash
+curl -L https://daisyui.com/llms.txt --create-dirs -o .cursor/rules/daisyui.mdc
+```
+
+Now Cursor automatically includes DaisyUI docs in every prompt — no need to add `@web` each time.
+
+### Claude Code
+
+The `@web` approach doesn't work reliably in Claude Code. Instead, save the docs locally:
+
+```bash
+curl -L https://daisyui.com/llms.txt -o daisyui-docs.md
+```
+
+Then reference the file in your prompts with `@daisyui-docs.md`.
+
+> **Tip:** Add `daisyui-docs.md` to your `.gitignore` if you don't want to commit it.
+
+---
+
 ## Prompt Templates
 
 ### Change the Theme
