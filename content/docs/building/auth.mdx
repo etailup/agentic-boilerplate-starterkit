@@ -120,6 +120,18 @@ Update the headline and description. Keep the auth logic intact.
 Use DaisyUI only. @web https://daisyui.com/llms.txt
 ```
 
+### Require Login for a Page
+
+Want a page that only logged-in users can see? Add it to the `protectedRoutes` list in `proxy.ts`. Visitors who aren't logged in get redirected to the login page automatically.
+
+```
+I want the [ROUTE] page to require login. 
+If someone isn't logged in, redirect them to the login page.
+
+Add it to the protectedRoutes array in proxy.ts.
+Follow @AGENTS.md patterns.
+```
+
 ## Testing
 
 1. Go to `/login` → enter email → check inbox → click link
