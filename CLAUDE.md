@@ -46,7 +46,7 @@ Optimize for "local understanding" and low context load:
 | Render   | `render`   | Deploy, check logs, manage services           |
 
 
-MCPs provide direct tool access — faster and less error-prone than navigating dashboards or writing boilerplate API code. Check `.cursor/mcp.json` for configured servers.
+MCPs provide direct tool access — faster and less error-prone than navigating dashboards or writing boilerplate API code. See `.cursor/mcp.example.json` and `.mcp.example.json` for pre-configured MCP server templates.
 
 ## Safe to Edit (Vibe-code freely)
 

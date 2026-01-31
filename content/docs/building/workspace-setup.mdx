@@ -99,22 +99,27 @@ Your docs will be at [localhost:3000/docs](http://localhost:3000/docs). See [Cre
 
 Create your local config files from the examples:
 
+**Using Cursor:**
+
 ```bash
 cp -n .env.example .env.local
 cp -n .cursor/mcp.example.json .cursor/mcp.json
 ```
 
+**Using Claude Code:**
+
+```bash
+cp -n .env.example .env.local
+cp -n .mcp.example.json .mcp.json
+```
+
 This creates:
 - `.env.local` — Your environment variables (API keys, etc.)
-- `.cursor/mcp.json` — MCP server configuration for Cursor
+- `.cursor/mcp.json` or `.mcp.json` — MCP server configuration
 
-Both files are in `.gitignore` since they contain sensitive values. If the files already exist, nothing happens.
+All files are in `.gitignore` since they contain sensitive values. If the files already exist, nothing happens.
 
-> **Note:** You'll fill in the actual values later when setting up [Authentication](/docs/building/auth) and [Payments](/docs/building/payments).
-
-> **Using Claude Code?** This guide references Cursor, but most things work the same way with Claude Code:
-> - The boilerplate includes both `AGENTS.md` and `CLAUDE.md` with identical content — Claude Code reads `CLAUDE.md` automatically
-> - Skip the `.cursor/mcp.json` step — Claude Code uses CLI commands instead. See [MCP Servers](/docs/concepts/mcps) for setup
+> **Note:** You'll fill in the actual values later when setting up [Authentication](/docs/building/auth) and [Payments](/docs/building/payments). For full MCP setup instructions (including CLI alternative), see [MCP Servers](/docs/concepts/mcps).
 
 ## Step 4: Install Dependencies
 

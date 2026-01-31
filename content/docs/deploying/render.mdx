@@ -26,11 +26,19 @@ The Render MCP lets your AI tool check logs, debug deployments, and manage servi
 1. Create an API key from your [Account Settings](https://dashboard.render.com/settings#api-keys)
 
 **Cursor:**
-- Add your API key to `.cursor/mcp.json` (the config is pre-configured in `.cursor/mcp.example.json`)
+- Add your API key to `.cursor/mcp.json` (the Render config is pre-configured in `.cursor/mcp.example.json` — just add your API key)
 - Verify in **Cursor Settings → MCP** that Render is active
 
 **Claude Code:**
 
+Option 1 — Use template:
+```bash
+# Copy template if you haven't already
+cp -n .mcp.example.json .mcp.json
+# Then edit .mcp.json and add your Render API key
+```
+
+Option 2 — Use CLI:
 ```bash
 claude mcp add --transport http render https://mcp.render.com/mcp \
   --header "Authorization: Bearer YOUR_RENDER_API_KEY"
