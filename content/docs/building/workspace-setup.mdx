@@ -18,13 +18,15 @@ Choose the method that fits your comfort level:
 4. Use this prompt in Cursor:
 
 ```
-Clone the Ghoststack repo into this folder and set it up for me.
-
-Run:
-gh repo clone d33j4ymk2/ghoststack .
-git remote remove origin
-
-Then confirm it worked.
+Clone the Ghoststack repo into this folder and set it up for me.                                                                   
+                                                                                                                                     
+If directory is empty, run:                                                                                                        
+gh repo clone d33j4ymk2/ghoststack .                                                                                               
+git remote remove origin                                                                                                           
+																																	
+If directory is not empty, clone into temp subdirectory, move contents up, cleanup, and remove origin remote.                      
+																																	
+Then confirm it worked. 
 ```
 
 ### Option B: Download ZIP (No Terminal)
