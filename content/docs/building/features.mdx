@@ -99,6 +99,64 @@ Follow @AGENTS.md patterns.
 
 ---
 
+## Complex Features: Script First, Integrate Later
+
+When building features with **chained AI calls**, **multiple API calls**, or **complex data transformations**, the AI can struggle to get everything right in the full app context. There's a better way:
+
+**Develop the core logic in a standalone script first.**
+
+### Why This Works
+
+- **Faster iteration**: Run with `node script.js` instead of full Next.js rebuild
+- **Clear outputs**: See exact logs and responses without UI noise
+- **Easier debugging**: Test and fix logic in isolation
+- **Less context**: AI focuses on logic, not routing/UI/state
+
+### When to Use This Pattern
+
+- Chaining multiple OpenRouter calls (e.g., analyze → summarize → format)
+- Complex API sequences (fetch → transform → aggregate → store)
+- Data processing pipelines
+- Multi-step workflows with error handling
+
+### Example Prompt
+
+```
+I need to build the core logic for [FEATURE NAME] before integrating it into the app.
+
+Create a standalone Node.js script that:
+1. [STEP 1 - e.g., Fetches data from API X]
+2. [STEP 2 - e.g., Sends to OpenRouter for analysis]
+3. [STEP 3 - e.g., Processes response and formats output]
+
+Requirements:
+- Use fetch() for all HTTP calls
+- Log each step clearly (input, output, errors)
+- Use environment variables for API keys
+- Add error handling for each API call
+- Show the final output in a readable format
+
+Test this with example data until it works correctly.
+Once the logic is solid, we'll integrate it into the Next.js app.
+```
+
+### After Testing
+
+Once your standalone script works:
+
+```
+The standalone script works correctly. Now integrate this logic into the app:
+
+1. Create a utility function in lib/ with the core logic
+2. Add an API route that calls this utility
+3. Create the UI that calls the API route
+4. Add loading states and error handling
+
+Follow @AGENTS.md patterns.
+```
+
+---
+
 ## Your Turn: Build Any Feature
 
 Use this template for any feature:
