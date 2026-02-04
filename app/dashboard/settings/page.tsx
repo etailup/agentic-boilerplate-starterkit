@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server"
 import { getPlanName } from "@/lib/plans"
 import type { Subscription } from "@/types"
 import { ManageSubscriptionButton } from "./manage-subscription-button"
+import { DeleteAccountButton } from "./delete-account-button"
 
 export const metadata = {
   title: "Settings",
@@ -97,9 +98,7 @@ export default async function SettingsPage() {
                   Sign Out
                 </button>
               </form>
-              <button className="btn btn-error btn-outline btn-sm">
-                Delete Account
-              </button>
+              <DeleteAccountButton />
             </div>
           </div>
         </div>

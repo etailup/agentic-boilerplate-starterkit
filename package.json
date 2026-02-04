@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "email:dev": "email dev --dir emails --port 3001",
-    "email:export": "email export --dir emails"
+    "email:export": "email export --dir emails",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@react-email/components": "^1.0.6",
@@ -33,10 +35,12 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5.1.3",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
     "react-email": "4.3.2",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.0.18"
   }
 }

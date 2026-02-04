@@ -32,6 +32,7 @@ type CreateCheckoutParams = {
   priceId: string
   userId: string
   userEmail: string
+  customerId?: string
   successUrl?: string
   cancelUrl?: string
 }
@@ -40,11 +41,15 @@ export async function createCheckoutSession({
   priceId,
   userId,
   userEmail,
+  customerId,
   successUrl = `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?checkout=success`,
   cancelUrl = `${process.env.NEXT_PUBLIC_APP_URL}/pricing?checkout=canceled`,
 }: CreateCheckoutParams) {
   const session = await stripe.checkout.sessions.create({
-    customer_email: userEmail,
+    // Reuse existing Stripe customer or create new with email
+    ...(customerId
+      ? { customer: customerId }
+      : { customer_email: userEmail }),
     client_reference_id: userId,
     mode: "subscription",
     allow_promotion_codes: true,

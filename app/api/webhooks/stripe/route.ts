@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
 import { constructWebhookEvent, stripe } from "@/lib/stripe"
 import { createAdminClient } from "@/lib/supabase/server"
+import { sendEmail, emailTemplates } from "@/lib/resend"
+import { getPlanName } from "@/lib/plans"
 import type { Stripe } from "stripe"
 
 /**
@@ -111,6 +113,18 @@ async function handleCheckoutCompleted(
   })
 
   console.log(`Subscription created for user ${userId}`)
+
+  // Send subscription confirmation email
+  const userEmail = session.customer_details?.email || session.customer_email
+  if (userEmail) {
+    const planName = getPlanName(stripeSubscription.items.data[0].price.id)
+    try {
+      const template = emailTemplates.subscriptionConfirmed(planName)
+      await sendEmail({ to: userEmail, ...template })
+    } catch (emailError) {
+      console.error("Failed to send subscription email:", emailError)
+    }
+  }
 }
 
 async function handleSubscriptionUpdated(
