@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 /**
  * Navigation header
@@ -96,6 +97,8 @@ export function Header() {
                 </Link>
               </>
             )}
+
+            <ThemeToggle />
 
             {/* Mobile Menu */}
             <div className="dropdown dropdown-end md:hidden">

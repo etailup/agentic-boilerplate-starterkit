@@ -5,6 +5,7 @@ import {
   Head,
   Heading,
   Html,
+  Link,
   Preview,
   Section,
   Text,
@@ -16,11 +17,13 @@ import { styles } from "./styles"
 interface WelcomeEmailProps {
   name: string
   dashboardUrl?: string
+  unsubscribeUrl?: string
 }
 
 export function WelcomeEmail({
   name,
   dashboardUrl = "https://yourapp.com/dashboard",
+  unsubscribeUrl = "https://yourapp.com/dashboard/settings",
 }: WelcomeEmailProps) {
   return (
     <Html>
@@ -40,6 +43,12 @@ export function WelcomeEmail({
               Go to Dashboard
             </Button>
           </Section>
+          <Text style={styles.footer}>
+            YourApp, Inc. | 123 Main St, San Francisco, CA 94105{"\n"}
+            <Link href={unsubscribeUrl} style={{ color: "#999999" }}>
+              Manage email preferences
+            </Link>
+          </Text>
         </Container>
       </Body>
     </Html>

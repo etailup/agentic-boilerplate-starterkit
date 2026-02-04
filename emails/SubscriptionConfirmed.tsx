@@ -5,6 +5,7 @@ import {
   Head,
   Heading,
   Html,
+  Link,
   Preview,
   Section,
   Text,
@@ -40,6 +41,12 @@ export function SubscriptionConfirmedEmail({
               Manage Subscription
             </Button>
           </Section>
+          <Text style={styles.footer}>
+            YourApp, Inc. | 123 Main St, San Francisco, CA 94105{"\n"}
+            <Link href={settingsUrl} style={{ color: "#999999" }}>
+              Manage email preferences
+            </Link>
+          </Text>
         </Container>
       </Body>
     </Html>

@@ -2,7 +2,7 @@
 
 /* DaisyUI theme configuration - single source of truth */
 @plugin "daisyui" {
-  themes: dracula --default;
+  themes: dracula --default, winter;
 }
 
 /* Font configuration */
