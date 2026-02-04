@@ -127,9 +127,22 @@ export async function getCurrentUserWithSubscription(): Promise<{
   user: User
   subscription: Subscription | null
 } | null> {
-  const user = await getCurrentUser()
-  if (!user) return null
+  const supabase = await createClient()
+  const {
+    data: { user: authUser },
+  } = await supabase.auth.getUser()
 
-  const subscription = await getSubscription(user.id)
-  return { user, subscription }
+  if (!authUser) return null
+
+  // Single query with join instead of 2 separate round-trips
+  const { data, error } = await supabase
+    .from("users")
+    .select("*, subscriptions(*)")
+    .eq("id", authUser.id)
+    .single()
+
+  if (error || !data) return null
+
+  const { subscriptions, ...user } = data as User & { subscriptions: Subscription | null }
+  return { user, subscription: subscriptions }
 }

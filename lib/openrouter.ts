@@ -46,17 +46,17 @@ type CompletionResponse = {
 export const models = {
   // Fast and cheap
   "gpt-4o-mini": "openai/gpt-4o-mini",
-  "claude-3-haiku": "anthropic/claude-3-haiku",
-  "gemini-flash": "google/gemini-flash-1.5",
+  "claude-haiku": "anthropic/claude-haiku-4-5-20251001",
+  "gemini-flash": "google/gemini-2.0-flash-001",
 
   // Balanced
   "gpt-4o": "openai/gpt-4o",
-  "claude-3.5-sonnet": "anthropic/claude-3.5-sonnet",
-  "gemini-pro": "google/gemini-pro-1.5",
+  "claude-sonnet": "anthropic/claude-sonnet-4-5-20250929",
+  "gemini-pro": "google/gemini-2.5-pro-preview",
 
   // Most capable
-  "claude-3-opus": "anthropic/claude-3-opus",
-  "gpt-4-turbo": "openai/gpt-4-turbo",
+  "claude-opus": "anthropic/claude-opus-4-5-20251101",
+  "o1": "openai/o1",
 } as const
 
 export type ModelKey = keyof typeof models

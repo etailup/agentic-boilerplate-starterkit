@@ -11,6 +11,8 @@ npm run build            # Build for production
 npm run start            # Start production server
 npm run lint             # Run ESLint
 npm run email:dev        # Email preview server (http://localhost:3001)
+npm test                 # Run tests (Vitest)
+npm run test:watch       # Run tests in watch mode
 ```
 
 **Environment Setup:**
@@ -202,25 +204,30 @@ app/
 ├── globals.css           # Theme
 ├── page.tsx              # Landing page (SAFE)
 ├── error.tsx             # Error boundary
+├── not-found.tsx         # Custom 404 page
 ├── login/page.tsx        # Auth UI
 ├── callback/page.tsx     # Auth callback
 ├── dashboard/
 │   ├── page.tsx          # Dashboard (SAFE)
+│   ├── loading.tsx       # Dashboard loading skeleton
 │   └── settings/page.tsx # Settings (SAFE)
 ├── pricing/page.tsx      # Pricing (SAFE)
 ├── privacy/page.tsx      # Privacy (SAFE)
 ├── terms/page.tsx        # Terms (SAFE)
 └── api/
-    ├── auth/signout/     # Sign out
+    ├── auth/
+    │   ├── signout/      # Sign out
+    │   └── delete/       # Account deletion
     ├── stripe/
     │   ├── checkout/     # Create checkout
     │   ├── portal/       # Customer portal
-    │   └── webhook/      # Stripe events
+    │   └── webhooks/     # Stripe events
     └── email/send/       # Send emails
 
 components/
 ├── header.tsx            # Nav (SAFE)
 ├── footer.tsx            # Footer (SAFE)
+├── page-layout.tsx       # Shared page layout wrapper
 └── toast.tsx             # Notifications
 
 emails/                   # Email templates (SAFE)
@@ -237,7 +244,9 @@ lib/
 ├── plans.ts              # Pricing config (SAFE)
 ├── stripe.ts             # Payments (CAREFUL)
 ├── resend.tsx            # Email sending (imports from emails/)
-└── openrouter.ts         # AI/LLM
+├── openrouter.ts         # AI/LLM
+├── utils.ts              # Utility functions (sanitizeRedirect, etc.)
+└── env.ts                # Environment variable validation
 
 proxy.ts                  # Auth middleware (CAREFUL)
 types.ts                  # Shared types

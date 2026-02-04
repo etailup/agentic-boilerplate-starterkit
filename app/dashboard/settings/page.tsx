@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import { getSubscription } from "@/lib/supabase/db"
 import { getPlanName } from "@/lib/plans"
 import type { Subscription } from "@/types"
 import { ManageSubscriptionButton } from "./manage-subscription-button"
@@ -23,12 +24,8 @@ export default async function SettingsPage() {
     redirect("/login?redirect=/dashboard/settings")
   }
 
-  // Fetch subscription (maybeSingle returns null if no row exists)
-  const { data: subscription } = await supabase
-    .from("subscriptions")
-    .select("*")
-    .eq("user_id", user.id)
-    .maybeSingle()
+  // Use centralized query function
+  const subscription = await getSubscription(user.id)
 
   return (
     <div className="min-h-screen bg-base-100">
