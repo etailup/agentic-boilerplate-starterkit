@@ -29,11 +29,13 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { template, to, data } = body
+    const { template, data } = body
 
+    // Restrict to sending emails only to the authenticated user
+    const to = user.email
     if (!to) {
       return NextResponse.json(
-        { error: "Recipient email required" },
+        { error: "User email not available" },
         { status: 400 }
       )
     }

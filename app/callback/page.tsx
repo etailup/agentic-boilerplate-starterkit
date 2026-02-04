@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import { sanitizeRedirect } from "@/lib/utils"
 
 export default function CallbackPage() {
   return (
@@ -25,7 +26,7 @@ function LoadingSpinner() {
 function CallbackHandler() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const redirect = searchParams.get("redirect") || "/dashboard"
+  const redirect = sanitizeRedirect(searchParams.get("redirect"))
 
   useEffect(() => {
     const handleCallback = async () => {
@@ -33,8 +34,12 @@ function CallbackHandler() {
         const { createClient } = await import("@/lib/supabase/client")
         const supabase = createClient()
 
-        const { error } = await supabase.auth.getSession()
-        if (error) throw error
+        // Exchange PKCE code for session (required for magic links)
+        const code = new URL(window.location.href).searchParams.get("code")
+        if (code) {
+          const { error } = await supabase.auth.exchangeCodeForSession(code)
+          if (error) throw error
+        }
 
         router.push(redirect)
       } catch (error) {

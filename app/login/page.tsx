@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
+import { sanitizeRedirect } from "@/lib/utils"
 
 export default function LoginPage() {
   return (
@@ -38,7 +39,7 @@ function LoginSkeleton() {
 
 function LoginForm() {
   const searchParams = useSearchParams()
-  const redirect = searchParams.get("redirect") || "/dashboard"
+  const redirect = sanitizeRedirect(searchParams.get("redirect"))
   const [email, setEmail] = useState("")
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
